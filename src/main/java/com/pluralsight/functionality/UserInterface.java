@@ -21,32 +21,32 @@ public class UserInterface {
 
             System.out.print("\n===== The Big Bite =====");
             System.out.print("\n1, New Order");
-            System.out.print("\n2, Exit");
+            System.out.print("\n0, Exit");
             System.out.print("\nChoose an option: ");
 
             String choice;
 
             try {
                 choice = scanner.nextLine();
-                Integer.parseInt(choice);
             } catch (Exception e) {
                 System.err.println("Enter only 1 or 2!!" + e.getMessage());
                 continue;
             }
 
-
             switch (choice){
 
                 case "1":
+                    order = new Order();
                     orderScreen();
                     break;
-                case "2":
+                case "0":
                     System.out.print("\nThank you for visiting The Big Bite!");
                     running = false;
+                    break;
                 default:
                     System.out.println("Please enter either 1 or 2!");
+                    break;
             }
-
 
         }
 
