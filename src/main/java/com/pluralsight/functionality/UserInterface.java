@@ -19,7 +19,7 @@ public class UserInterface {
         boolean running = true;
         while (running){
 
-            System.out.print("\n===== The Big Bite =====");
+            System.out.print("\n===== THE BIG BITE =====");
             System.out.print("\n1, New Order");
             System.out.print("\n0, Exit");
             System.out.print("\nChoose an option: ");
@@ -52,6 +52,42 @@ public class UserInterface {
 
     }
     public void orderScreen(){
+        boolean running = true;
+        while(running){
+            System.out.print("\n===== ORDER SCREEN ===== ");
+            System.out.print("\n1, Add Sandwich");
+            System.out.print("\n2, Add Drink");
+            System.out.print("\n3, Add Chips");
+            System.out.print("\n4, Checkout");
+            System.out.print("\n0, Cancel Order\n");
+            System.out.print("Choose an option: ");
+            String choice = scanner.nextLine();
+            scanner.nextLine();
+
+            switch (choice){
+                case "1":
+                    addSandwichScreen();
+                    break;
+                case "2":
+                    addDrinkScreen();
+                    break;
+                case "3":
+                    addChipsScreen();
+                    break;
+                case "4":
+                    checkOutScreen();
+                    running = false;
+                    break;
+                case "0":
+                    System.out.println("Order cancelled!");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Choice not available. Try again!!");
+                    break;
+            }
+
+        }
 
     }
     public void addSandwichScreen(){
@@ -63,7 +99,7 @@ public class UserInterface {
     public void addChipsScreen(){
 
     }
-    public void CheckOutScreen(){
+    public void checkOutScreen(){
 
     }
 }
