@@ -28,4 +28,22 @@ public class Order {
         return items.isEmpty();
     }
 
+    public String getDescription(){
+        StringBuilder sb = new StringBuilder();
+        int n = 1;
+        for (Product item : items) {
+            sb.append(n++).append(". ").append(item.getDescription()).append("\n");
+
+        }
+        sb.append(String.format("%nTotal: $%.2f%n", getTotal()));
+        return sb.toString();
+
+    }
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "items=" + items +
+                '}';
+    }
 }
