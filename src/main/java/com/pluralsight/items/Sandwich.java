@@ -1,6 +1,7 @@
 package com.pluralsight.items;
 
 import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.premium.PremiumTopping;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public class Sandwich extends Product{
     boolean isToasted;
 
     public Sandwich(String name, String bread, int size, boolean isToasted) {
-        super("Sandwich");
+        super(name);
         this.bread = bread;
         this.size = size;
         this.isToasted = isToasted;
@@ -34,6 +35,28 @@ public class Sandwich extends Product{
         }
         return total;
     }
+
+    @Override
+    public String getDescription() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Sandwich").append(" | ").append(size).append(" inch").append(" | ")
+                .append(bread);
+        if(isToasted){
+            sb.append("toasted");
+        }
+        sb.append(String.format(" - $%.2f%n",getPrice()));
+        for (Topping topping : toppings) {
+            sb.append("\n").append(topping.getName());
+            if(topping instanceof PremiumTopping premium){
+                if(premium.isExtra()){
+                    sb.append(" - Extra");
+                }
+                sb.append(String.format(" $%.2f", topping.getPrice(size)));
+            }
+        }
+        return sb.toString();
+    }
+
     public void addTopping(Topping t){
         toppings.add(t);
     }
