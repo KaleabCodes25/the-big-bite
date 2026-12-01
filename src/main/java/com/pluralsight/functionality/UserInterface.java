@@ -1,6 +1,7 @@
 package com.pluralsight.functionality;
 
 import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.premium.Cheese;
 import com.pluralsight.toppings.premium.Meat;
 
 import java.util.ArrayList;
@@ -136,14 +137,28 @@ public class UserInterface {
         while(true){
             System.out.println("Meat choices: (pick 0 to stop)");
             displayList(meats);
-            int choice = pickNumber(0,meats.size());
-            if(choice == 0){
+            int meatChoice = pickNumber(0,meats.size());
+            if(meatChoice == 0){
                 break;
             }
             boolean extra = getYesNo("Extra?");
-            toppings.add(new Meat(meats.get(choice-1), extra));
+            toppings.add(new Meat(meats.get(meatChoice-1), extra));
 
         }
+        // Cheese
+        while(true){
+            System.out.println("Cheese choices: (pick 0 to stop");
+            displayList(cheeses);
+            int cheeseChoice = pickNumber(0,meats.size());
+            if(cheeseChoice == 0){
+                break;
+            }
+            boolean extra = getYesNo("Extra?");
+            toppings.add(new Cheese(cheeses.get(cheeseChoice-1),extra));
+
+        }
+        // Regular toppings
+
 
 
 
