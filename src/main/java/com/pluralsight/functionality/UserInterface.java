@@ -3,10 +3,11 @@ package com.pluralsight.functionality;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.premium.Cheese;
 import com.pluralsight.toppings.premium.Meat;
+import com.pluralsight.toppings.regular.RegularTopping;
+import com.pluralsight.toppings.regular.Sauce;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -117,23 +118,15 @@ public class UserInterface {
         System.out.print("Choose the the Bread size(inch)");
         System.out.println();
 
-        displayList(breadSizes);
-        int size = Integer.parseInt(scanner.nextLine());
-        int breadSize = 0;
-
-        switch (size){
-            case 1 -> breadSize =  4;
-            case 2 -> breadSize = 8;
-            case 3 -> breadSize = 12;
-            default -> System.out.println("Size not available!");
-        }
-        System.out.println(breadSize);
+        String breadSize = chooseOne("Select the bread size:", breadSizes);
+        int Size = Integer.parseInt(breadSize);
+        System.out.println(Size);
 
         // Toppings
         System.out.println("===== Toppings =====");
         List<Topping> toppings = new ArrayList<>();
 
-        // meat
+        // Meat
         while(true){
             System.out.println("Meat choices: (pick 0 to stop)");
             displayList(meats);
@@ -158,6 +151,17 @@ public class UserInterface {
 
         }
         // Regular toppings
+        while(true){
+            System.out.println("Regular topping choices: (Pick 0 to stop");
+            displayList(regularToppings);
+            int regular = pickNumber(0,regularToppings.size());
+            if(regular == 0){
+                break;
+            }
+            toppings.add(new RegularTopping(regularToppings.get(regular-1)));
+
+        }
+
 
 
 
