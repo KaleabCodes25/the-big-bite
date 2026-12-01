@@ -1,5 +1,6 @@
 package com.pluralsight.functionality;
 
+import com.pluralsight.items.Sandwich;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.premium.Cheese;
 import com.pluralsight.toppings.premium.Meat;
@@ -119,8 +120,8 @@ public class UserInterface {
         System.out.println();
 
         String breadSize = chooseOne("Select the bread size:", breadSizes);
-        int Size = Integer.parseInt(breadSize);
-        System.out.println(Size);
+        int size = Integer.parseInt(breadSize);
+        System.out.println(size);
 
         // Toppings
         System.out.println("===== Toppings =====");
@@ -171,17 +172,14 @@ public class UserInterface {
             }
             toppings.add(new Sauce(sauces.get(sauce-1)));
         }
+        // Toasted
+        boolean toasted = getYesNo("Would you like the sandwich toasted?");
 
+        // Sandwich
+        Sandwich sandwich = new Sandwich("Sandwich",bread,size,toasted);
+        toppings.forEach(sandwich::addTopping);
 
-
-
-
-
-
-
-
-
-
+        order.addProduct(sandwich);
 
 
     }
