@@ -23,7 +23,7 @@ public class Sandwich extends Product{
     @Override
     public BigDecimal getPrice() {
         BigDecimal total = BigDecimal.ZERO;
-        switch (size){
+        switch (size) {
             case 4 -> total = new BigDecimal("5.50");
             case 8 -> total = new BigDecimal("7.00");
             case 12 -> total = new BigDecimal("8.50");
@@ -34,11 +34,6 @@ public class Sandwich extends Product{
         }
         return total;
     }
-    @Override
-    public String getDescritpion(){
-        return null;
-    }
-
     public void addTopping(Topping t){
         toppings.add(t);
     }

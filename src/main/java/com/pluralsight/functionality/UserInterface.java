@@ -161,6 +161,17 @@ public class UserInterface {
             toppings.add(new RegularTopping(regularToppings.get(regular-1)));
 
         }
+        // Sauces
+        while(true){
+            System.out.println("Sauces to choose: (Pick 0 to stop");
+            displayList(sauces);
+            int sauce = pickNumber(0,sauces.size());
+            if(sauce == 0){
+                break;
+            }
+            toppings.add(new Sauce(sauces.get(sauce-1)));
+        }
+
 
 
 
