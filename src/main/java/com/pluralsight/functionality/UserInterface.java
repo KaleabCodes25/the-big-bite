@@ -1,8 +1,24 @@
 package com.pluralsight.functionality;
 
+import com.pluralsight.toppings.Topping;
+import com.pluralsight.toppings.premium.Meat;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class UserInterface {
+    private final List<String> breads = List.of("White","Wheat","Rye","Wrap");
+    private final List<String> breadSizes = List.of("4","8","12");
+    private final List<String> meats = List.of("Steak","Ham","Salami","Roast Beef","Chicken","Bacon");
+    private final List<String> cheeses = List.of("American", "Provolone","Cheddar","Swiss");
+    private final List<String> regularToppings = List.of("Lettuce","Peppers,","Onions","Tomatoes","Jalapenos","Cucumbers","Pickles","Guacamole","Mushrooms");
+    private final List<String> sauces = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand island", "Vinaigrette", "Ranch");
+    private final List<String> drinkSizes = List.of("Small", "Medium", "Large");
+    private final List<String> drinkFlavors = List.of("Cola", "Lemonade", "Iced tea", "Water");
+
+
     private final Scanner scanner = new Scanner(System.in);
     private Order order;
     private ReceiptWriter writer;
@@ -62,7 +78,7 @@ public class UserInterface {
             System.out.print("\n0, Cancel Order\n");
             System.out.print("Choose an option: ");
             String choice = scanner.nextLine();
-            scanner.nextLine();
+            System.out.println();
 
             switch (choice){
                 case "1":
@@ -79,18 +95,64 @@ public class UserInterface {
                     running = false;
                     break;
                 case "0":
-                    System.out.println("Order cancelled!");
+                    System.out.print("Order cancelled!\n");
                     running = false;
                     break;
                 default:
-                    System.out.println("Choice not available. Try again!!");
+                    System.out.print("Choice not available. Try again!!\n");
                     break;
             }
+        }
+    }
+    public void addSandwichScreen(){
+
+        // Bread customization
+        System.out.print("Choose the Bread");
+        System.out.println();
+
+        String bread = chooseOne("Select the bread:", breads);
+        System.out.println(bread);
+
+        System.out.print("Choose the the Bread size(inch)");
+        System.out.println();
+
+        displayList(breadSizes);
+        int size = Integer.parseInt(scanner.nextLine());
+        int breadSize = 0;
+
+        switch (size){
+            case 1 -> breadSize =  4;
+            case 2 -> breadSize = 8;
+            case 3 -> breadSize = 12;
+            default -> System.out.println("Size not available!");
+        }
+        System.out.println(breadSize);
+
+        // Toppings
+        System.out.println("===== Toppings =====");
+        List<Topping> toppings = new ArrayList<>();
+
+        // meat
+        while(true){
+            System.out.println("Meat choices: (pick 0 to stop)");
+            displayList(meats);
+            int choice = pickNumber(0,meats.size());
+            if(choice == 0){
+                break;
+            }
+            boolean extra = getYesNo("Extra?");
+            toppings.add(new Meat(meats.get(choice-1), extra));
 
         }
 
-    }
-    public void addSandwichScreen(){
+
+
+
+
+
+
+
+
 
     }
     public void addDrinkScreen(){
@@ -100,6 +162,48 @@ public class UserInterface {
 
     }
     public void checkOutScreen(){
+
+    }
+    public void displayList(List<String> options){
+        int n = 1;
+        for (String option : options) {
+            System.out.println(n++ + ". " + option);
+        }
+    }
+
+    public int pickNumber(int min, int max){
+        while(true){
+            try {
+                String text = scanner.nextLine().trim();
+                int num = Integer.parseInt(text);
+                if(num>= min && num <= max){
+                   return num;
+                }
+            } catch (Exception e) {
+                System.err.println("Pick available numbers only!!" + e.getMessage());;
+            }
+            System.out.println("Try again please! ");
+        }
+    }
+    public boolean getYesNo(String question){
+        while(true){
+            System.out.println(question  + ": Y/N");
+            String answer = scanner.nextLine().trim().toLowerCase();
+            if(answer.equals("y")){
+                return true;
+            } else if (answer.equals("n")) {
+                return false;
+            }
+            System.out.println("Try again please. Y/N only");
+
+        }
+    }
+    public String chooseOne(String question, List<String> options){
+        System.out.println(question);
+        displayList(options);
+        int choice = pickNumber(1, options.size());
+        return options.get(choice-1);
+
 
     }
 }
