@@ -21,9 +21,7 @@ public abstract class Product implements Priceable {
     @Override
     public abstract BigDecimal getPrice();
 
-    public String getDescription(){
-        return null;
-    }
+    public abstract String getDescription();
 
 
     @Override

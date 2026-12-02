@@ -42,7 +42,7 @@ public class Sandwich extends Product{
         sb.append("Sandwich").append(" | ").append(size).append(" inch").append(" | ")
                 .append(bread);
         if(isToasted){
-            sb.append("toasted");
+            sb.append(" toasted");
         }
         sb.append(String.format(" - $%.2f%n",getPrice()));
         for (Topping topping : toppings) {

@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 public class Chips extends Product{
     private String type;
 
-    public Chips(String name, String type) {
-        super(name);
+    public Chips(String type) {
+        super("Chips");
         this.type = type;
     }
 
@@ -17,7 +17,7 @@ public class Chips extends Product{
 
     @Override
     public String getDescription() {
-        return String.format("%s chips  |   price: $%.2f",type,getPrice());
+        return String.format("%s chips | price: $%.2f",type,getPrice());
     }
 
     public String getType() {

@@ -133,7 +133,7 @@ public class UserInterface {
         }
         // Cheese
         while(true){
-            System.out.println("Cheese choices: (pick 0 to stop");
+            System.out.println("Cheese choices: (pick 0 to stop)");
             displayList(cheeses);
             int cheeseChoice = pickNumber(0,cheeses.size());
             if(cheeseChoice == 0){
@@ -145,7 +145,7 @@ public class UserInterface {
         }
         // Regular toppings
         while(true){
-            System.out.println("Regular topping choices: (Pick 0 to stop");
+            System.out.println("Regular topping choices: (Pick 0 to stop)");
             displayList(regularToppings);
             int regular = pickNumber(0,regularToppings.size());
             if(regular == 0){
@@ -156,7 +156,7 @@ public class UserInterface {
         }
         // Sauces
         while(true){
-            System.out.println("Sauces to choose: (Pick 0 to stop");
+            System.out.println("Sauces to choose: (Pick 0 to stop)");
             displayList(sauces);
             int sauce = pickNumber(0,sauces.size());
             if(sauce == 0){

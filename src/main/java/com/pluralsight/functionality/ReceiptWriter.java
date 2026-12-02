@@ -17,6 +17,8 @@ public class ReceiptWriter {
 
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(fileName));
+            writer.write("===== Order Details =====");
+            writer.newLine();
             writer.write(order.getDescription());
             System.out.println("Receipt saved");
             writer.close();
