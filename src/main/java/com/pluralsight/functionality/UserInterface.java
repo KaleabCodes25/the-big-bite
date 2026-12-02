@@ -192,7 +192,10 @@ public class UserInterface {
         order.addProduct(new Drink(size,flavor));
     }
     public void addChipsScreen(){
+        System.out.println("===== Add Chips ====");
+        String type = chooseOne("Choose a chips flavor:", chips);
 
+        order.addProduct(new Chips(type));
     }
     public void checkOutScreen(){
 
