@@ -2,7 +2,6 @@ package com.pluralsight.toppings.premium;
 
 import com.pluralsight.toppings.Topping;
 
-import java.math.BigDecimal;
 
 public abstract class PremiumTopping extends Topping {
 
