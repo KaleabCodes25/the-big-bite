@@ -6,7 +6,7 @@ import com.pluralsight.toppings.regular.RegularTopping;
 import com.pluralsight.toppings.regular.Sauce;
 
 public class Blt extends Sandwich{
-    public Blt(String name, String bread, int size, boolean isToasted) {
+    public Blt() {
         super("BLT", "White", 8, true);
         addTopping(new Meat("Bacon",false));
         addTopping(new Cheese("Cheddar",false));
