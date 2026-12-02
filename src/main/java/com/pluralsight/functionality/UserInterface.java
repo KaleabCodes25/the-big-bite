@@ -1,5 +1,7 @@
 package com.pluralsight.functionality;
 
+import com.pluralsight.items.Chips;
+import com.pluralsight.items.Drink;
 import com.pluralsight.items.Sandwich;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.premium.Cheese;
@@ -20,6 +22,7 @@ public class UserInterface {
     private final List<String> sauces = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand island", "Vinaigrette", "Ranch");
     private final List<String> drinkSizes = List.of("Small", "Medium", "Large");
     private final List<String> drinkFlavors = List.of("Cola", "Lemonade", "Iced tea", "Water");
+    private final List<String> chips = List.of("Classic", "Bbq", "Sour cream", "Salt and vinegar");
 
 
     private final Scanner scanner = new Scanner(System.in);
@@ -110,7 +113,7 @@ public class UserInterface {
     public void addSandwichScreen(){
 
         // Bread customization
-        System.out.print("Choose the Bread");
+        System.out.print("Available Breads");
         System.out.println();
 
         String bread = chooseOne("Select the bread:", breads);
@@ -180,11 +183,13 @@ public class UserInterface {
         toppings.forEach(sandwich::addTopping);
 
         order.addProduct(sandwich);
-
-
     }
     public void addDrinkScreen(){
+        System.out.println("===== Available Drinks =====");
+        String size =  chooseOne("Choose drink size: " ,drinkSizes);
+        String flavor = chooseOne("Choose a flavor: ", drinkFlavors);
 
+        order.addProduct(new Drink(size,flavor));
     }
     public void addChipsScreen(){
 
