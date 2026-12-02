@@ -39,8 +39,7 @@ public class Sandwich extends Product{
     @Override
     public String getDescription() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Sandwich").append(" | ").append(size).append(" inch").append(" | ")
-                .append(bread);
+        sb.append("Sandwich").append(" | ").append(size).append(" inch").append(" | ").append(bread);
         if(isToasted){
             sb.append(" toasted");
         }

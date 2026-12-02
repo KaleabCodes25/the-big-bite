@@ -20,7 +20,7 @@
      images folder and keep the line below. If your project has no class diagram, delete this whole section,
      heading included. -->
 
-![Class Diagram](images/class-diagram.png)
+![Class Diagram](images/The%20big%20bite%20draw%20diagram%20bonus.png)
 
 ## Features
 
@@ -123,10 +123,10 @@
 
 <!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
 
-- **Your Name**
+- **Kaleab Tsegaye**
 
 ## Thanks
 
 <!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
 
-- Thank you to ... for ...
+- Thank you to Raymond Maroun for providing guidance and support.
