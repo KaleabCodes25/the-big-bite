@@ -28,6 +28,7 @@ public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private Order order;
     private ReceiptWriter writer;
+    private boolean running;
 
     public UserInterface() {
     }
@@ -74,8 +75,8 @@ public class UserInterface {
 
     }
     public void orderScreen(){
-        boolean running = true;
-        while(running){
+        boolean running = false;
+        while(!running){
             System.out.print("\n===== ORDER SCREEN ===== ");
             System.out.print("\n1, Add Sandwich");
             System.out.print("\n2, Add Drink");
@@ -98,7 +99,7 @@ public class UserInterface {
                     break;
                 case "4":
                     checkOutScreen();
-                    running = false;
+                    running = true;
                     break;
                 case "0":
                     System.out.print("Order cancelled!\n");
@@ -197,9 +198,30 @@ public class UserInterface {
 
         order.addProduct(new Chips(type));
     }
-    public void checkOutScreen(){
+    public void checkOutScreen() {
+        if (order.isEmpty()) {
+            System.out.println("An empty order can't be checked out! Add a product first!!");
+            return;
+        }
+
+        System.out.println("==== CheckOut ====");
+        System.out.println(order.getDescription());
+        System.out.println("1, Confirm");
+        System.out.println("0, Cancel");
+
+        int choice = pickNumber(0,1);
+
+        if(choice == 1){
+            writer.save(order);
+            System.out.println("Thank you for the business!");
+        }else {
+            System.out.println("Order cancelled");
+        }
+        order = new Order();
+        running = true;
 
     }
+
     public void displayList(List<String> options){
         int n = 1;
         for (String option : options) {
