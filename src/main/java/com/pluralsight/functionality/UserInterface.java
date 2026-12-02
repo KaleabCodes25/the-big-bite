@@ -18,7 +18,7 @@ public class UserInterface {
     private final List<String> breadSizes = List.of("4","8","12");
     private final List<String> meats = List.of("Steak","Ham","Salami","Roast Beef","Chicken","Bacon");
     private final List<String> cheeses = List.of("American", "Provolone","Cheddar","Swiss");
-    private final List<String> regularToppings = List.of("Lettuce","Peppers,","Onions","Tomatoes","Jalapenos","Cucumbers","Pickles","Guacamole","Mushrooms");
+    private final List<String> regularToppings = List.of("Lettuce","Peppers","Onions","Tomatoes","Jalapenos","Cucumbers","Pickles","Guacamole","Mushrooms");
     private final List<String> sauces = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand island", "Vinaigrette", "Ranch");
     private final List<String> drinkSizes = List.of("Small", "Medium", "Large");
     private final List<String> drinkFlavors = List.of("Cola", "Lemonade", "Iced tea", "Water");
@@ -28,14 +28,12 @@ public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private Order order;
     private ReceiptWriter writer;
-    private boolean running;
-
-    public UserInterface() {
-    }
+    private boolean orderDone;
 
     public UserInterface(Order order, ReceiptWriter writer) {
         this.order = order;
         this.writer = writer;
+        this.orderDone = false;
 
     }
     public void homeScreen(){
@@ -43,8 +41,8 @@ public class UserInterface {
         while (running){
 
             System.out.print("\n===== THE BIG BITE =====");
-            System.out.print("\n1, New Order");
-            System.out.print("\n0, Exit");
+            System.out.print("\n1. New Order");
+            System.out.print("\n0. Exit");
             System.out.print("\nChoose an option: ");
 
             String choice;
@@ -52,7 +50,7 @@ public class UserInterface {
             try {
                 choice = scanner.nextLine();
             } catch (Exception e) {
-                System.err.println("Enter only 1 or 2!!" + e.getMessage());
+                System.err.println("Enter only 1 or 0!!" + e.getMessage());
                 continue;
             }
 
@@ -60,6 +58,7 @@ public class UserInterface {
 
                 case "1":
                     order = new Order();
+                    orderDone = false;
                     orderScreen();
                     break;
                 case "0":
@@ -67,47 +66,36 @@ public class UserInterface {
                     running = false;
                     break;
                 default:
-                    System.out.println("Please enter either 1 or 2!");
+                    System.out.println("Please enter either 1 or 0!");
                     break;
             }
-
         }
-
     }
-    public void orderScreen(){
-        boolean running = false;
-        while(!running){
-            System.out.print("\n===== ORDER SCREEN ===== ");
-            System.out.print("\n1, Add Sandwich");
-            System.out.print("\n2, Add Drink");
-            System.out.print("\n3, Add Chips");
-            System.out.print("\n4, Checkout");
-            System.out.print("\n0, Cancel Order\n");
-            System.out.print("Choose an option: ");
-            String choice = scanner.nextLine();
+    public void orderScreen(){;
+        while(!orderDone){
+            System.out.println("===== ORDER SCREEN =====");
+            if(order.isEmpty()){
+                System.out.println("Order is empty");
+            }else{
+                System.out.println(order.getDescription());
+            }
+            System.out.println("1, Add Sandwich");
+            System.out.println("2, Add Drink");
+            System.out.println("3, Add Chips");
+            System.out.println("4, Checkout");
+            System.out.println("0, Cancel Order");
+            int choice = pickNumber(0,4);
             System.out.println();
 
             switch (choice){
-                case "1":
-                    addSandwichScreen();
-                    break;
-                case "2":
-                    addDrinkScreen();
-                    break;
-                case "3":
-                    addChipsScreen();
-                    break;
-                case "4":
-                    checkOutScreen();
-                    running = true;
-                    break;
-                case "0":
-                    System.out.print("Order cancelled!\n");
-                    running = false;
-                    break;
-                default:
-                    System.out.print("Choice not available. Try again!!\n");
-                    break;
+                case 1 -> addSandwichScreen();
+                case 2 -> addDrinkScreen();
+                case 3 -> addChipsScreen();
+                case 4 -> checkOutScreen();
+                case 0 -> {
+                    System.out.println("Order cancelled!");
+                    orderDone = true;}
+                default ->System.out.println("Choice not available. Try again!!");
             }
         }
     }
@@ -147,7 +135,7 @@ public class UserInterface {
         while(true){
             System.out.println("Cheese choices: (pick 0 to stop");
             displayList(cheeses);
-            int cheeseChoice = pickNumber(0,meats.size());
+            int cheeseChoice = pickNumber(0,cheeses.size());
             if(cheeseChoice == 0){
                 break;
             }
@@ -218,8 +206,7 @@ public class UserInterface {
             System.out.println("Order cancelled");
         }
         order = new Order();
-        running = true;
-
+        orderDone = true;
     }
 
     public void displayList(List<String> options){
@@ -237,7 +224,7 @@ public class UserInterface {
                 if(num>= min && num <= max){
                    return num;
                 }
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 System.err.println("Pick available numbers only!!" + e.getMessage());;
             }
             System.out.println("Try again please! ");
