@@ -1,0 +1,20 @@
+===== Order Details =====
+1. Sandwich | 12 inch | Whitetoasted - $23.80
+
+Roast Beef - Extra $4.50
+Chicken - Extra $4.50
+Cheddar - Extra $3.15
+Swiss - Extra $3.15
+Peppers
+Onions
+Jalapenos
+Cucumbers
+Guacamole
+Mushrooms
+Mustard
+Ketchup
+Thousand island
+2. Sour cream chips | price: $1.50
+3. Large | Lemonade | price: $3.00
+
+Total: $28.30

@@ -1,8 +1,6 @@
 package com.pluralsight.functionality;
 
-import com.pluralsight.items.Chips;
-import com.pluralsight.items.Drink;
-import com.pluralsight.items.Sandwich;
+import com.pluralsight.items.*;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.premium.Cheese;
 import com.pluralsight.toppings.premium.Meat;
@@ -14,15 +12,16 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
-    private final List<String> breads = List.of("White","Wheat","Rye","Wrap");
-    private final List<String> breadSizes = List.of("4","8","12");
-    private final List<String> meats = List.of("Steak","Ham","Salami","Roast Beef","Chicken","Bacon");
-    private final List<String> cheeses = List.of("American", "Provolone","Cheddar","Swiss");
-    private final List<String> regularToppings = List.of("Lettuce","Peppers","Onions","Tomatoes","Jalapenos","Cucumbers","Pickles","Guacamole","Mushrooms");
+    private final List<String> breads = List.of("White", "Wheat", "Rye", "Wrap");
+    private final List<String> breadSizes = List.of("4", "8", "12");
+    private final List<String> meats = List.of("Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon");
+    private final List<String> cheeses = List.of("American", "Provolone", "Cheddar", "Swiss");
+    private final List<String> regularToppings = List.of("Lettuce", "Peppers", "Onions", "Tomatoes", "Jalapenos", "Cucumbers", "Pickles", "Guacamole", "Mushrooms");
     private final List<String> sauces = List.of("Mayo", "Mustard", "Ketchup", "Italian", "Thousand island", "Vinaigrette", "Ranch");
     private final List<String> drinkSizes = List.of("Small", "Medium", "Large");
     private final List<String> drinkFlavors = List.of("Cola", "Lemonade", "Iced tea", "Water");
     private final List<String> chips = List.of("Classic", "Bbq", "Sour cream", "Salt and vinegar");
+    private final List<String> signatureSandwiches = List.of("BLT","Philly Cheese Steak");
 
 
     private final Scanner scanner = new Scanner(System.in);
@@ -36,9 +35,9 @@ public class UserInterface {
         this.orderDone = false;
 
     }
-    public void homeScreen(){
+    public void homeScreen() {
         boolean running = true;
-        while (running){
+        while (running) {
 
             System.out.print("\n===== THE BIG BITE =====");
             System.out.print("\n1. New Order");
@@ -54,7 +53,7 @@ public class UserInterface {
                 continue;
             }
 
-            switch (choice){
+            switch (choice) {
 
                 case "1":
                     order = new Order();
@@ -71,12 +70,14 @@ public class UserInterface {
             }
         }
     }
-    public void orderScreen(){;
-        while(!orderDone){
+
+    public void orderScreen() {
+        ;
+        while (!orderDone) {
             System.out.println("===== ORDER SCREEN =====");
-            if(order.isEmpty()){
+            if (order.isEmpty()) {
                 System.out.println("Order is empty");
-            }else{
+            } else {
                 System.out.println(order.getDescription());
             }
             System.out.println("1, Add Sandwich");
@@ -84,108 +85,127 @@ public class UserInterface {
             System.out.println("3, Add Chips");
             System.out.println("4, Checkout");
             System.out.println("0, Cancel Order");
-            int choice = pickNumber(0,4);
+            int choice = pickNumber(0, 4);
             System.out.println();
 
-            switch (choice){
+            switch (choice) {
                 case 1 -> addSandwichScreen();
                 case 2 -> addDrinkScreen();
                 case 3 -> addChipsScreen();
                 case 4 -> checkOutScreen();
                 case 0 -> {
                     System.out.println("Order cancelled!");
-                    orderDone = true;}
-                default ->System.out.println("Choice not available. Try again!!");
+                    orderDone = true;
+                }
+                default -> System.out.println("Choice not available. Try again!!");
             }
         }
     }
-    public void addSandwichScreen(){
 
-        // Bread customization
-        System.out.print("Available Breads");
-        System.out.println();
+    public void addSandwichScreen() {
+        System.out.println("Add Sandwich");
+        System.out.println("1. Build your own sandwich!");
+        System.out.println("2. Choose a signature sandwich");
 
-        String bread = chooseOne("Select the bread:", breads);
-        System.out.println(bread);
-
-        System.out.print("Choose the the Bread size(inch)");
-        System.out.println();
-
-        String breadSize = chooseOne("Select the bread size:", breadSizes);
-        int size = Integer.parseInt(breadSize);
-        System.out.println(size);
-
-        // Toppings
-        System.out.println("===== Toppings =====");
-        List<Topping> toppings = new ArrayList<>();
-
-        // Meat
-        while(true){
-            System.out.println("Meat choices: (pick 0 to stop)");
-            displayList(meats);
-            int meatChoice = pickNumber(0,meats.size());
-            if(meatChoice == 0){
-                break;
-            }
-            boolean extra = getYesNo("Extra?");
-            toppings.add(new Meat(meats.get(meatChoice-1), extra));
-
+        int choice = pickNumber(1, 2);
+        Sandwich sandwich;
+        if (choice == 1) {
+            sandwich = buildYourSandwich();
+        } else {
+            sandwich = chooseSignatureSandwich();
         }
-        // Cheese
-        while(true){
-            System.out.println("Cheese choices: (pick 0 to stop)");
-            displayList(cheeses);
-            int cheeseChoice = pickNumber(0,cheeses.size());
-            if(cheeseChoice == 0){
-                break;
-            }
-            boolean extra = getYesNo("Extra?");
-            toppings.add(new Cheese(cheeses.get(cheeseChoice-1),extra));
-
-        }
-        // Regular toppings
-        while(true){
-            System.out.println("Regular topping choices: (Pick 0 to stop)");
-            displayList(regularToppings);
-            int regular = pickNumber(0,regularToppings.size());
-            if(regular == 0){
-                break;
-            }
-            toppings.add(new RegularTopping(regularToppings.get(regular-1)));
-
-        }
-        // Sauces
-        while(true){
-            System.out.println("Sauces to choose: (Pick 0 to stop)");
-            displayList(sauces);
-            int sauce = pickNumber(0,sauces.size());
-            if(sauce == 0){
-                break;
-            }
-            toppings.add(new Sauce(sauces.get(sauce-1)));
-        }
-        // Toasted
-        boolean toasted = getYesNo("Would you like the sandwich toasted?");
-
-        // Sandwich
-        Sandwich sandwich = new Sandwich("Sandwich",bread,size,toasted);
-        toppings.forEach(sandwich::addTopping);
-
         order.addProduct(sandwich);
     }
-    public void addDrinkScreen(){
+
+    public Sandwich buildYourSandwich(){
+            // Bread customization
+            System.out.print("Available Breads");
+            System.out.println();
+
+            String bread = chooseOne("Select the bread:", breads);
+            System.out.println(bread);
+
+            System.out.print("Choose the the Bread size(inch)");
+            System.out.println();
+
+            String breadSize = chooseOne("Select the bread size:", breadSizes);
+            int size = Integer.parseInt(breadSize);
+            System.out.println(size);
+
+            // Topping choices
+            System.out.println("===== Toppings =====");
+            List<Topping> toppings = new ArrayList<>();
+
+            // Meat
+            while (true) {
+                System.out.println("Meat choices: (pick 0 to stop)");
+                displayList(meats);
+                int meatChoice = pickNumber(0, meats.size());
+                if (meatChoice == 0) {
+                    break;
+                }
+                boolean extra = getYesNo("Extra?");
+                toppings.add(new Meat(meats.get(meatChoice - 1), extra));
+
+            }
+            // Cheese
+            while (true) {
+                System.out.println("Cheese choices: (pick 0 to stop)");
+                displayList(cheeses);
+                int cheeseChoice = pickNumber(0, cheeses.size());
+                if (cheeseChoice == 0) {
+                    break;
+                }
+                boolean extra = getYesNo("Extra?");
+                toppings.add(new Cheese(cheeses.get(cheeseChoice - 1), extra));
+
+            }
+            // Regular toppings
+            while (true) {
+                System.out.println("Regular topping choices: (Pick 0 to stop)");
+                displayList(regularToppings);
+                int regular = pickNumber(0, regularToppings.size());
+                if (regular == 0) {
+                    break;
+                }
+                toppings.add(new RegularTopping(regularToppings.get(regular - 1)));
+
+            }
+            // Sauces
+            while (true) {
+                System.out.println("Sauces to choose: (Pick 0 to stop)");
+                displayList(sauces);
+                int sauce = pickNumber(0, sauces.size());
+                if (sauce == 0) {
+                    break;
+                }
+                toppings.add(new Sauce(sauces.get(sauce - 1)));
+            }
+            // Toasted
+            boolean toasted = getYesNo("Would you like the sandwich toasted?");
+
+            // Sandwich
+            Sandwich builtSandwich = new Sandwich("Sandwich", bread, size, toasted);
+            toppings.forEach(builtSandwich::addTopping);
+
+            return builtSandwich;
+    }
+
+    public void addDrinkScreen() {
         System.out.println("===== Available Drinks =====");
-        String size =  chooseOne("Choose drink size: " ,drinkSizes);
+        String size = chooseOne("Choose drink size: ", drinkSizes);
         String flavor = chooseOne("Choose a flavor: ", drinkFlavors);
 
-        order.addProduct(new Drink(size,flavor));
+        order.addProduct(new Drink(size, flavor));
     }
-    public void addChipsScreen(){
+
+    public void addChipsScreen() {
         System.out.println("===== Add Chips ====");
         String type = chooseOne("Choose a chips flavor:", chips);
 
         order.addProduct(new Chips(type));
     }
+
     public void checkOutScreen() {
         if (order.isEmpty()) {
             System.out.println("An empty order can't be checked out! Add a product first!!");
@@ -197,44 +217,46 @@ public class UserInterface {
         System.out.println("1, Confirm");
         System.out.println("0, Cancel");
 
-        int choice = pickNumber(0,1);
+        int choice = pickNumber(0, 1);
 
-        if(choice == 1){
+        if (choice == 1) {
             writer.save(order);
             System.out.println("Thank you for the business!");
-        }else {
+        } else {
             System.out.println("Order cancelled");
         }
         order = new Order();
         orderDone = true;
     }
 
-    public void displayList(List<String> options){
+    public void displayList(List<String> options) {
         int n = 1;
         for (String option : options) {
             System.out.println(n++ + ". " + option);
         }
     }
 
-    public int pickNumber(int min, int max){
-        while(true){
+    public int pickNumber(int min, int max) {
+        while (true) {
             try {
                 String text = scanner.nextLine().trim();
                 int num = Integer.parseInt(text);
-                if(num>= min && num <= max){
-                   return num;
+                if (num >= min && num <= max) {
+                    return num;
                 }
             } catch (NumberFormatException e) {
-                System.err.println("Pick available numbers only!!" + e.getMessage());;
+                System.err.println("Pick available numbers only!!" + e.getMessage());
+                ;
             }
             System.out.println("Try again please! ");
         }
     }
-    public boolean getYesNo(String question){
-        while(true){
-            System.out.println(question  + ": Y/N");
+
+    public boolean getYesNo(String question) {
+        while (true) {
+            System.out.println(question + ": Y/N");
             String answer = scanner.nextLine().trim().toLowerCase();
-            if(answer.equals("y")){
+            if (answer.equals("y")) {
                 return true;
             } else if (answer.equals("n")) {
                 return false;
@@ -243,12 +265,23 @@ public class UserInterface {
 
         }
     }
-    public String chooseOne(String question, List<String> options){
+
+    public String chooseOne(String question, List<String> options) {
         System.out.println(question);
         displayList(options);
         int choice = pickNumber(1, options.size());
-        return options.get(choice-1);
+        return options.get(choice - 1);
 
+    }
+    private Sandwich chooseSignatureSandwich(){
+        System.out.println("Select your chosen sandwich");
+        displayList(signatureSandwiches);
+        int choice = pickNumber(1,signatureSandwiches.size());
 
+        if(choice == 1){
+            return new Blt();
+        }else {
+            return new PhillyCheeseSteak();
+        }
     }
 }

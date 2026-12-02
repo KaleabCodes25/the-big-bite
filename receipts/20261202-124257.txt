@@ -1,0 +1,5 @@
+===== Order Details =====
+1. Large | Water | price: $3.00
+2. Bbq chips | price: $1.50
+
+Total: $4.50
