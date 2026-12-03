@@ -294,11 +294,33 @@ public class UserInterface {
             System.out.println("0. Finished");
 
             int choice = pickNumber(0,2);
+
+            switch (choice){
+                case 1 -> removeToppings(sandwich);
+            }
         }
     }
     private void showToppings(Sandwich sandwich){
         System.out.println("The toppings on this sandwich");
         sandwich.getToppings().forEach(topping -> System.out.println(" - " + topping.getName()));
+
+    }
+    private void removeToppings(Sandwich sandwich){
+        List<Topping> current = sandwich.getToppings();
+        if(current.isEmpty()){
+            System.out.println("No toppings to remove");
+        }
+        System.out.println("Which topping do you want to remove: (0 = none)");
+        for (int i = 0; i < current.size(); i++) {
+            System.out.println(i++ + ". " + current.get(i).getName());
+        }
+        int choice = pickNumber(0,current.size());
+
+        if(choice != 0){
+            current.remove(choice-1);
+        }
+    }
+    private void addToppings(Sandwich sandwich){
 
     }
 
