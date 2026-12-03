@@ -12,6 +12,19 @@ import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
+    // Colors
+    private static final String RESET = "\u001B[0m";  //
+    private static final String BOLD = "\u001B[1m";  // ANSI Colors
+
+    private static final String GOLD = "\u001B[38;2;212;175;55m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String PURPLE = "\033[35m";
+
+    private static final String GREEN = "\u001B[32m";
+    private static final String RED = "\u001B[31m";
+    private static final String BRIGHT_BLUE = "\u001B[94m";
+
+    // List options
     private final List<String> breads = List.of("White", "Wheat", "Rye", "Wrap");
     private final List<String> breadSizes = List.of("4", "8", "12");
     private final List<String> meats = List.of("Steak", "Ham", "Salami", "Roast Beef", "Chicken", "Bacon");
@@ -40,10 +53,21 @@ public class UserInterface {
         boolean running = true;
         while (running) {
 
-            System.out.print("\n===== THE BIG BITE =====");
-            System.out.print("\n1. New Order");
+            System.out.print(BRIGHT_BLUE + BOLD +
+                    "|        \\|  \\  |  \\|        \\      |       \\ |      \\ /      \\       |       \\ |      \\|        \\|        \\\n" +
+                    " \\$$$$$$$$| $$  | $$| $$$$$$$$      | $$$$$$$\\ \\$$$$$$|  $$$$$$\\      | $$$$$$$\\ \\$$$$$$ \\$$$$$$$$| $$$$$$$$\n" +
+                    "   | $$   | $$__| $$| $$__          | $$__/ $$  | $$  | $$ __\\$$      | $$__/ $$  | $$     | $$   | $$__    \n" +
+                    "   | $$   | $$    $$| $$  \\         | $$    $$  | $$  | $$|    \\      | $$    $$  | $$     | $$   | $$  \\   \n" +
+                    "   | $$   | $$$$$$$$| $$$$$         | $$$$$$$\\  | $$  | $$ \\$$$$      | $$$$$$$\\  | $$     | $$   | $$$$$   \n" +
+                    "   | $$   | $$  | $$| $$_____       | $$__/ $$ _| $$_ | $$__| $$      | $$__/ $$ _| $$_    | $$   | $$_____ \n" +
+                    "   | $$   | $$  | $$| $$     \\      | $$    $$|   $$ \\ \\$$    $$      | $$    $$|   $$ \\   | $$   | $$     \\\n" +
+                    "    \\$$    \\$$   \\$$ \\$$$$$$$$       \\$$$$$$$  \\$$$$$$  \\$$$$$$        \\$$$$$$$  \\$$$$$$    \\$$    \\$$$$$$$$\n" +
+                    "                                                                                                            \n" +
+                    "                                                                                                            \n" +
+                    "                                                                                                            " + RESET);
+            System.out.print(GOLD + BOLD + "\n1. New Order");
             System.out.print("\n0. Exit");
-            System.out.print("\nChoose an option: ");
+            System.out.print("\nChoose an option: " +RESET);
 
             String choice;
 
@@ -55,7 +79,6 @@ public class UserInterface {
             }
 
             switch (choice) {
-
                 case "1":
                     order = new Order();
                     orderDone = false;
@@ -81,11 +104,11 @@ public class UserInterface {
             } else {
                 System.out.println(order.getDescription());
             }
-            System.out.println("1, Add Sandwich");
+            System.out.println(GOLD + BOLD + "1, Add Sandwich");
             System.out.println("2, Add Drink");
             System.out.println("3, Add Chips");
             System.out.println("4, Checkout");
-            System.out.println("0, Cancel Order");
+            System.out.println("0, Cancel Order" + RESET);
             int choice = pickNumber(0, 4);
             System.out.println();
 
@@ -104,9 +127,9 @@ public class UserInterface {
     }
 
     public void addSandwichScreen() {
-        System.out.println("Add Sandwich");
+        System.out.println(GREEN + BOLD +"Add Sandwich");
         System.out.println("1. Build your own sandwich!");
-        System.out.println("2. Choose a signature sandwich");
+        System.out.println("2. Choose a signature sandwich" + RESET);
 
         int choice = pickNumber(1, 2);
         Sandwich sandwich;
@@ -121,19 +144,15 @@ public class UserInterface {
 
     public Sandwich buildYourSandwich() {
         // Bread customization
-        System.out.print("Available Breads");
-        System.out.println();
+        System.out.println(GREEN + BOLD +"Available Breads");
+        String bread = chooseOne(GREEN + BOLD + "Select the bread:", breads);
 
-        String bread = chooseOne("Select the bread:", breads);
-
-        System.out.print("Choose the the Bread size(inch)");
-        System.out.println();
-
-        String breadSize = chooseOne("Select the bread size:", breadSizes);
+        System.out.println(GREEN + BOLD+ "Choose the the Bread size(inch)");
+        String breadSize = chooseOne(GREEN + BOLD + "Select the bread size:", breadSizes);
         int size = Integer.parseInt(breadSize);
 
         // Topping choices
-        System.out.println("===== Toppings =====");
+        System.out.println(RED + BOLD + "===== Toppings =====" + RESET);
         List<Topping> toppings = new ArrayList<>();
 
         askMeatTopping(toppings);
@@ -142,7 +161,7 @@ public class UserInterface {
         askSauceTopping(toppings);
 
         // Toasted
-        boolean toasted = getYesNo("Would you like the sandwich toasted?");
+        boolean toasted = getYesNo(GOLD + BOLD +"Would you like the sandwich toasted?");
 
         // Sandwich
         Sandwich builtSandwich = new Sandwich("Sandwich", bread, size, toasted);
@@ -153,8 +172,8 @@ public class UserInterface {
 
     public void addDrinkScreen() {
         System.out.println("===== Available Drinks =====");
-        String size = chooseOne("Choose drink size: ", drinkSizes);
-        String flavor = chooseOne("Choose a flavor: ", drinkFlavors);
+        String size = chooseOne(GREEN + BOLD +"Choose drink size: ", drinkSizes);
+        String flavor = chooseOne("Choose a flavor: ", drinkFlavors)+ RESET;
 
         order.addProduct(new Drink(size, flavor));
     }
@@ -310,13 +329,13 @@ public class UserInterface {
     private void askMeatTopping(List<Topping> toppings) {
         // Meat
         while (true) {
-            System.out.println("Meat choices: (pick 0 to stop)");
+            System.out.println(RED + BOLD + "Meat choices: (pick 0 to stop)");
             displayList(meats);
             int meatChoice = pickNumber(0, meats.size());
             if (meatChoice == 0) {
                 break;
             }
-            boolean extra = getYesNo("Extra?");
+            boolean extra = getYesNo("Extra?"+RESET);
             toppings.add(new Meat(meats.get(meatChoice - 1), extra));
 
         }
@@ -325,7 +344,7 @@ public class UserInterface {
     private void askCheeseTopping(List<Topping> toppings) {
         // Cheese
         while (true) {
-            System.out.println("Cheese choices: (pick 0 to stop)");
+            System.out.println(YELLOW + BOLD + "Cheese choices: (pick 0 to stop)");
             displayList(cheeses);
             int cheeseChoice = pickNumber(0, cheeses.size());
             if (cheeseChoice == 0) {
@@ -340,7 +359,7 @@ public class UserInterface {
     private void askRegularTopping(List<Topping> toppings) {
         // Regular toppings
         while (true) {
-            System.out.println("Regular topping choices: (Pick 0 to stop)");
+            System.out.println(PURPLE + BOLD + "Regular topping choices: (Pick 0 to stop)");
             displayList(regularToppings);
             int regular = pickNumber(0, regularToppings.size());
             if (regular == 0) {
@@ -354,7 +373,7 @@ public class UserInterface {
     private void askSauceTopping(List<Topping> toppings) {
         // Sauces
         while (true) {
-            System.out.println("Sauces to choose: (Pick 0 to stop)");
+            System.out.println(BRIGHT_BLUE +BOLD+ "Sauces to choose: (Pick 0 to stop)" );
             displayList(sauces);
             int sauce = pickNumber(0, sauces.size());
             if (sauce == 0) {
