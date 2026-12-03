@@ -284,4 +284,23 @@ public class UserInterface {
             return new PhillyCheeseSteak();
         }
     }
+    private void customizeSandwich(Sandwich sandwich){
+        boolean running = false;
+        while (!running){
+            System.out.printf("==== Customize sandwich ====");
+            showToppings(sandwich);
+            System.out.println("1. Remove a topping");
+            System.out.println("2. Add a topping");
+            System.out.println("0. Finished");
+
+            int choice = pickNumber(0,2);
+        }
+    }
+    private void showToppings(Sandwich sandwich){
+        System.out.println("The toppings on this sandwich");
+        sandwich.getToppings().forEach(topping -> System.out.println(" - " + topping.getName()));
+
+    }
+
 }
+

@@ -68,6 +68,10 @@ public class Sandwich extends Product{
         return size;
     }
 
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
     public boolean isToasted() {
         return isToasted;
     }
