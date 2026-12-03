@@ -114,6 +114,7 @@ public class UserInterface {
             sandwich = buildYourSandwich();
         } else {
             sandwich = chooseSignatureSandwich();
+            customizeSandwich(sandwich);
         }
         order.addProduct(sandwich);
     }
@@ -124,14 +125,12 @@ public class UserInterface {
         System.out.println();
 
         String bread = chooseOne("Select the bread:", breads);
-        System.out.println(bread);
 
         System.out.print("Choose the the Bread size(inch)");
         System.out.println();
 
         String breadSize = chooseOne("Select the bread size:", breadSizes);
         int size = Integer.parseInt(breadSize);
-        System.out.println(size);
 
         // Topping choices
         System.out.println("===== Toppings =====");
@@ -263,12 +262,10 @@ public class UserInterface {
                 case 2 -> addToppings(sandwich);
                 default -> running = true;
             }
-
         }
     }
-
     private void showToppings(Sandwich sandwich) {
-        System.out.println("The toppings on this sandwich");
+        System.out.println("\nThe toppings on this sandwich");
         sandwich.getToppings().forEach(topping -> System.out.println(" - " + topping.getName()));
 
     }
@@ -279,13 +276,14 @@ public class UserInterface {
             System.out.println("No toppings to remove");
         }
         System.out.println("Which topping do you want to remove: (0 = none)");
-        for (int i = 0; i < current.size(); i++) {
-            System.out.println(i++ + ". " + current.get(i).getName());
+        int n = 1;
+        for (Topping topping : current) {
+            System.out.println(n++ + ". " + topping.getName());
         }
-        int choice = pickNumber(0, current.size());
+        int choice = pickNumber(0,current.size());
 
         if (choice != 0) {
-            current.remove(choice - 1);
+            current.remove(choice-1);
         }
     }
 

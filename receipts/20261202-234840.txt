@@ -1,0 +1,17 @@
+===== Order Details =====
+1. Sandwich | 8 inch | White toasted - $10.50
+
+Bacon $2.00
+Cheddar $1.50
+Lettuce
+Tomatoes
+Ranch
+2. Sandwich | 8 inch | White toasted - $16.50
+
+Steak $2.00
+American Cheese $1.50
+Peppers
+Ham - Extra $3.00
+Roast Beef - Extra $3.00
+
+Total: $27.00
