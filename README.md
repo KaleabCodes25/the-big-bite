@@ -1,5 +1,5 @@
-# Project Title
-
+# The Big Bite
+A java application that allows customers to build their own choice of sandwich,drink and chips.
 <!-- HOW TO USE THIS TEMPLATE
      Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
      with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
@@ -10,8 +10,10 @@
      Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
 
 ## Description of the Project
-
-<!-- Three to five sentences. What the application does, who uses it, what problem it solves.
+This application was made to simulate the experience of going to a deli shop, and ordering a sandwich. Customers can choose
+the type of bread,size,toppings and other options to customize their order to their liking. Also they can order custom drinks and chips.
+There is even a feature that allows the user to select premade signature sandwich, that could also be customized accordingly.
+<!-- Three to five sentences. What the application does, who usesit, what problem it solves.
      Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
 
 ## Class Diagram
@@ -31,18 +33,50 @@
      - Shows every product in the store
      - Searches products by name (bonus) -->
 
--
--
--
-
+- Display the home menu.
+- Offer multiple bread choices.
+- Offer multiple bread sizes.
+- Option to toast sandwich.
+- Offer Premium toppings(meat and cheese) with the option for extra portion.
+- Offer different Sauces with no charge.
+- Offer multiple Regular toppings with no charge.
+- Add Drinks to the order.
+- Add Chips to the order.
+- Display the current order.
+- Calculate the total price.
+- Save order receipts to receipts folder.
+- Offer Signature sandwiches (BLT) and (Philly Cheese Steak).
 ## User Stories
 
 <!-- The stories you worked from, one per bullet, in the format you learned in Workbook 3b:
      As a [type of user], I want [some goal] so that [some reason].
      Same text as the cards on your GitHub project board. -->
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
+- As a customer, I want to see the main menu so that I can choose what to do.
+- As a customer, I want to start a new order so that I can begin purchasing items.
+- As a customer, I want to see my current order and available options so that I can decide what to add next.
+- As a customer, I want to add a sandwich so that I can customize what I want to eat.
+- As a customer, I want to add a drink so that I can purchase a beverage.
+- As a customer, I want to add chips so that I can purchase a side item.
+- As a customer, I want to cancel my order so that I can discard it and return to the home screen.
+- As a customer, I want to add multiple products so that I can purchase everything I need in one order.
+- As a customer, I want to select my bread so that I can customize my sandwich.
+- As a customer, I want to select a sandwich size so that I can choose how large my sandwich should be.
+- As a customer, I want to select any number of meats so that I can customize my sandwich.
+- As a customer, I want to choose extra portions of meat so that I can have more of my selected meat.
+- As a customer, I want to select any number of cheeses so that I can customize my sandwich.
+- As a customer, I want to choose extra portions of cheese so that I can have more cheese on my sandwich.
+- As a customer, I want to select regular toppings and sauces so that I can further customize my sandwich.
+- As a customer, I want to choose whether my sandwich is toasted so that I can have it prepared the way I like.
+- As a customer, I want the application to calculate my sandwich price so that I am charged correctly for its size and toppings.
+- As a customer, I want to see a description of my sandwich so that I can verify its ingredients and customization.
+- As a customer, I want to review my order before confirming it so that I can verify all the products and their prices.
+- As a customer, I want to confirm or cancel my order so that I can decide whether to complete my purchase.
+- As a customer, I want my confirmed order saved as a receipt so that I have a record of my purchase.
+- As a customer, I want to select a BLT so that I can order a sandwich with its regular ingredients.
+- As a customer, I want to select a Philly Cheese Steak so that I can order its regular ingredients.
+- As a customer, I want to customize my toppings, meats, cheeses and sauces on the signature sandwich, so that my sandwich is made exactly the way I like it.
+
 
 ## Setup
 
@@ -68,7 +102,7 @@
      - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
      - `logs.txt` is created by the program at the project root on the first run. -->
 
--
+- "yyyyMMdd-HHmmss.txt" is created by the program at the project root, in receipts, on the first run.
 
 ## Technologies Used
 
