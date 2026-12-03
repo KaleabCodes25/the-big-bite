@@ -125,9 +125,9 @@ There is even a feature that allows the user to select premade signature sandwic
      Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
      screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
 
-![Main menu](images/menu.png)
+MainMenu![MainMenu](images/MainMenu.gif)
 
-![One feature in action](images/feature.png)
+Feature![Feature](images/Feature.gif))
 
 ## A piece of code I am proud of
 
@@ -136,22 +136,38 @@ There is even a feature that allows the user to select premade signature sandwic
      demo day and what you talk about in an interview. -->
 
 ```java
-
+public int pickNumber(int min, int max) {
+        while (true) {
+            try {
+                String text = scanner.nextLine().trim();
+                int num = Integer.parseInt(text);
+                if (num >= min && num <= max) {
+                    return num;
+                }
+            } catch (NumberFormatException e) {
+                System.err.println("Pick available numbers only!!" + e.getMessage());
+            }
+            System.out.println("Try again please! ");
+        }
+    }
 ```
-
+I chose this piece of code because, the versatility to be used in multiple places throughout the 
+project and also makes the code more organized.
 ## Future Work
 
 <!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
 
--
--
+- Handle more exceptions.
+- Improve the interface.
+- Add a class for handling colors.
 
 ## Resources
 
 <!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
 
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+- ANSI Escape Codes.
+- textKool.com https://textkool.com
 
 ## Author
 

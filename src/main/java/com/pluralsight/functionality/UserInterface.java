@@ -96,7 +96,6 @@ public class UserInterface {
     }
 
     public void orderScreen() {
-        ;
         while (!orderDone) {
             System.out.println("===== ORDER SCREEN =====");
             if (order.isEmpty()) {
@@ -225,7 +224,7 @@ public class UserInterface {
                 }
             } catch (NumberFormatException e) {
                 System.err.println("Pick available numbers only!!" + e.getMessage());
-                ;
+
             }
             System.out.println("Try again please! ");
         }
@@ -268,7 +267,7 @@ public class UserInterface {
     private void customizeSandwich(Sandwich sandwich) {
         boolean running = false;
         while (!running) {
-            System.out.printf("==== Customize sandwich ====");
+            System.out.println("==== Customize sandwich ====");
             showToppings(sandwich);
             System.out.println("1. Remove a topping");
             System.out.println("2. Add a topping");
