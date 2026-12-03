@@ -21,7 +21,7 @@ public class UserInterface {
     private final List<String> drinkSizes = List.of("Small", "Medium", "Large");
     private final List<String> drinkFlavors = List.of("Cola", "Lemonade", "Iced tea", "Water");
     private final List<String> chips = List.of("Classic", "Bbq", "Sour cream", "Salt and vinegar");
-    private final List<String> signatureSandwiches = List.of("BLT","Philly Cheese Steak");
+    private final List<String> signatureSandwiches = List.of("BLT", "Philly Cheese Steak");
 
 
     private final Scanner scanner = new Scanner(System.in);
@@ -35,6 +35,7 @@ public class UserInterface {
         this.orderDone = false;
 
     }
+
     public void homeScreen() {
         boolean running = true;
         while (running) {
@@ -117,38 +118,38 @@ public class UserInterface {
         order.addProduct(sandwich);
     }
 
-    public Sandwich buildYourSandwich(){
-            // Bread customization
-            System.out.print("Available Breads");
-            System.out.println();
+    public Sandwich buildYourSandwich() {
+        // Bread customization
+        System.out.print("Available Breads");
+        System.out.println();
 
-            String bread = chooseOne("Select the bread:", breads);
-            System.out.println(bread);
+        String bread = chooseOne("Select the bread:", breads);
+        System.out.println(bread);
 
-            System.out.print("Choose the the Bread size(inch)");
-            System.out.println();
+        System.out.print("Choose the the Bread size(inch)");
+        System.out.println();
 
-            String breadSize = chooseOne("Select the bread size:", breadSizes);
-            int size = Integer.parseInt(breadSize);
-            System.out.println(size);
+        String breadSize = chooseOne("Select the bread size:", breadSizes);
+        int size = Integer.parseInt(breadSize);
+        System.out.println(size);
 
-            // Topping choices
-            System.out.println("===== Toppings =====");
-            List<Topping> toppings = new ArrayList<>();
+        // Topping choices
+        System.out.println("===== Toppings =====");
+        List<Topping> toppings = new ArrayList<>();
 
-            askMeatTopping(toppings);
-            askCheeseTopping(toppings);
-            askRegularTopping(toppings);
-            askSauceTopping(toppings);
+        askMeatTopping(toppings);
+        askCheeseTopping(toppings);
+        askRegularTopping(toppings);
+        askSauceTopping(toppings);
 
-            // Toasted
-            boolean toasted = getYesNo("Would you like the sandwich toasted?");
+        // Toasted
+        boolean toasted = getYesNo("Would you like the sandwich toasted?");
 
-            // Sandwich
-            Sandwich builtSandwich = new Sandwich("Sandwich", bread, size, toasted);
-            toppings.forEach(builtSandwich::addTopping);
+        // Sandwich
+        Sandwich builtSandwich = new Sandwich("Sandwich", bread, size, toasted);
+        toppings.forEach(builtSandwich::addTopping);
 
-            return builtSandwich;
+        return builtSandwich;
     }
 
     public void addDrinkScreen() {
@@ -225,6 +226,7 @@ public class UserInterface {
 
         }
     }
+
     public String chooseOne(String question, List<String> options) {
         System.out.println(question);
         displayList(options);
@@ -232,58 +234,82 @@ public class UserInterface {
         return options.get(choice - 1);
 
     }
-    private Sandwich chooseSignatureSandwich(){
+
+    private Sandwich chooseSignatureSandwich() {
         System.out.println("Select your chosen sandwich");
         displayList(signatureSandwiches);
-        int choice = pickNumber(1,signatureSandwiches.size());
+        int choice = pickNumber(1, signatureSandwiches.size());
 
-        if(choice == 1){
+        if (choice == 1) {
             return new Blt();
-        }else {
+        } else {
             return new PhillyCheeseSteak();
         }
     }
-    private void customizeSandwich(Sandwich sandwich){
+
+    private void customizeSandwich(Sandwich sandwich) {
         boolean running = false;
-        while (!running){
+        while (!running) {
             System.out.printf("==== Customize sandwich ====");
             showToppings(sandwich);
             System.out.println("1. Remove a topping");
             System.out.println("2. Add a topping");
             System.out.println("0. Finished");
 
-            int choice = pickNumber(0,2);
+            int choice = pickNumber(0, 2);
 
-            switch (choice){
+            switch (choice) {
                 case 1 -> removeToppings(sandwich);
+                case 2 -> addToppings(sandwich);
+                default -> running = true;
             }
+
         }
     }
-    private void showToppings(Sandwich sandwich){
+
+    private void showToppings(Sandwich sandwich) {
         System.out.println("The toppings on this sandwich");
         sandwich.getToppings().forEach(topping -> System.out.println(" - " + topping.getName()));
 
     }
-    private void removeToppings(Sandwich sandwich){
+
+    private void removeToppings(Sandwich sandwich) {
         List<Topping> current = sandwich.getToppings();
-        if(current.isEmpty()){
+        if (current.isEmpty()) {
             System.out.println("No toppings to remove");
         }
         System.out.println("Which topping do you want to remove: (0 = none)");
         for (int i = 0; i < current.size(); i++) {
             System.out.println(i++ + ". " + current.get(i).getName());
         }
-        int choice = pickNumber(0,current.size());
+        int choice = pickNumber(0, current.size());
 
-        if(choice != 0){
-            current.remove(choice-1);
+        if (choice != 0) {
+            current.remove(choice - 1);
         }
     }
-    private void addToppings(Sandwich sandwich){
 
+    private void addToppings(Sandwich sandwich) {
+        System.out.println("Choose a topping:  (0 to stop)");
+        System.out.println("1. Meat");
+        System.out.println("2. Cheese");
+        System.out.println("3. Regular toppings");
+        System.out.println("4. Sauces");
+
+        int choice = pickNumber(0, 4);
+
+        List<Topping> newer = new ArrayList<>();
+        switch (choice) {
+            case 1 -> askMeatTopping(newer);
+            case 2 -> askCheeseTopping(newer);
+            case 3 -> askRegularTopping(newer);
+            case 4 -> askSauceTopping(newer);
+            default -> System.out.println("No toppings added");
+        }
+        newer.forEach(sandwich::addTopping);
     }
 
-    private void askMeatTopping(List<Topping> toppings){
+    private void askMeatTopping(List<Topping> toppings) {
         // Meat
         while (true) {
             System.out.println("Meat choices: (pick 0 to stop)");
@@ -297,7 +323,8 @@ public class UserInterface {
 
         }
     }
-    private void askCheeseTopping(List<Topping> toppings){
+
+    private void askCheeseTopping(List<Topping> toppings) {
         // Cheese
         while (true) {
             System.out.println("Cheese choices: (pick 0 to stop)");
@@ -311,7 +338,8 @@ public class UserInterface {
 
         }
     }
-    private void askRegularTopping(List<Topping> toppings){
+
+    private void askRegularTopping(List<Topping> toppings) {
         // Regular toppings
         while (true) {
             System.out.println("Regular topping choices: (Pick 0 to stop)");
@@ -324,7 +352,8 @@ public class UserInterface {
 
         }
     }
-    private void askSauceTopping(List<Topping> toppings){
+
+    private void askSauceTopping(List<Topping> toppings) {
         // Sauces
         while (true) {
             System.out.println("Sauces to choose: (Pick 0 to stop)");
