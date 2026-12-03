@@ -136,51 +136,11 @@ public class UserInterface {
             System.out.println("===== Toppings =====");
             List<Topping> toppings = new ArrayList<>();
 
-            // Meat
-            while (true) {
-                System.out.println("Meat choices: (pick 0 to stop)");
-                displayList(meats);
-                int meatChoice = pickNumber(0, meats.size());
-                if (meatChoice == 0) {
-                    break;
-                }
-                boolean extra = getYesNo("Extra?");
-                toppings.add(new Meat(meats.get(meatChoice - 1), extra));
+            askMeatTopping(toppings);
+            askCheeseTopping(toppings);
+            askRegularTopping(toppings);
+            askSauceTopping(toppings);
 
-            }
-            // Cheese
-            while (true) {
-                System.out.println("Cheese choices: (pick 0 to stop)");
-                displayList(cheeses);
-                int cheeseChoice = pickNumber(0, cheeses.size());
-                if (cheeseChoice == 0) {
-                    break;
-                }
-                boolean extra = getYesNo("Extra?");
-                toppings.add(new Cheese(cheeses.get(cheeseChoice - 1), extra));
-
-            }
-            // Regular toppings
-            while (true) {
-                System.out.println("Regular topping choices: (Pick 0 to stop)");
-                displayList(regularToppings);
-                int regular = pickNumber(0, regularToppings.size());
-                if (regular == 0) {
-                    break;
-                }
-                toppings.add(new RegularTopping(regularToppings.get(regular - 1)));
-
-            }
-            // Sauces
-            while (true) {
-                System.out.println("Sauces to choose: (Pick 0 to stop)");
-                displayList(sauces);
-                int sauce = pickNumber(0, sauces.size());
-                if (sauce == 0) {
-                    break;
-                }
-                toppings.add(new Sauce(sauces.get(sauce - 1)));
-            }
             // Toasted
             boolean toasted = getYesNo("Would you like the sandwich toasted?");
 
@@ -265,7 +225,6 @@ public class UserInterface {
 
         }
     }
-
     public String chooseOne(String question, List<String> options) {
         System.out.println(question);
         displayList(options);
@@ -322,6 +281,60 @@ public class UserInterface {
     }
     private void addToppings(Sandwich sandwich){
 
+    }
+
+    private void askMeatTopping(List<Topping> toppings){
+        // Meat
+        while (true) {
+            System.out.println("Meat choices: (pick 0 to stop)");
+            displayList(meats);
+            int meatChoice = pickNumber(0, meats.size());
+            if (meatChoice == 0) {
+                break;
+            }
+            boolean extra = getYesNo("Extra?");
+            toppings.add(new Meat(meats.get(meatChoice - 1), extra));
+
+        }
+    }
+    private void askCheeseTopping(List<Topping> toppings){
+        // Cheese
+        while (true) {
+            System.out.println("Cheese choices: (pick 0 to stop)");
+            displayList(cheeses);
+            int cheeseChoice = pickNumber(0, cheeses.size());
+            if (cheeseChoice == 0) {
+                break;
+            }
+            boolean extra = getYesNo("Extra?");
+            toppings.add(new Cheese(cheeses.get(cheeseChoice - 1), extra));
+
+        }
+    }
+    private void askRegularTopping(List<Topping> toppings){
+        // Regular toppings
+        while (true) {
+            System.out.println("Regular topping choices: (Pick 0 to stop)");
+            displayList(regularToppings);
+            int regular = pickNumber(0, regularToppings.size());
+            if (regular == 0) {
+                break;
+            }
+            toppings.add(new RegularTopping(regularToppings.get(regular - 1)));
+
+        }
+    }
+    private void askSauceTopping(List<Topping> toppings){
+        // Sauces
+        while (true) {
+            System.out.println("Sauces to choose: (Pick 0 to stop)");
+            displayList(sauces);
+            int sauce = pickNumber(0, sauces.size());
+            if (sauce == 0) {
+                break;
+            }
+            toppings.add(new Sauce(sauces.get(sauce - 1)));
+        }
     }
 
 }
