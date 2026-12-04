@@ -1,6 +1,8 @@
 package com.pluralsight.functionality;
 
 import com.pluralsight.items.*;
+import com.pluralsight.items.signature.Blt;
+import com.pluralsight.items.signature.PhillyCheeseSteak;
 import com.pluralsight.toppings.Topping;
 import com.pluralsight.toppings.premium.Cheese;
 import com.pluralsight.toppings.premium.Meat;

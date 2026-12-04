@@ -1,0 +1,10 @@
+===== Order Details =====
+1. Sandwich | 8 inch | White toasted - $10.50
+
+Bacon $2.00
+Cheddar $1.50
+Lettuce
+Tomatoes
+Ranch
+
+Total: $10.50
