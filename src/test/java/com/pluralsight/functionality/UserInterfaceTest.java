@@ -15,6 +15,7 @@ class UserInterfaceTest {
         // Act
         ui.displayList(options);
 
+        // Assert
         assertTrue(options.contains("Pizza"));
         assertTrue(options.contains("Burger"));
         assertTrue(options.contains("Taco"));
