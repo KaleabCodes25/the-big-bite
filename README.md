@@ -127,7 +127,7 @@ There is even a feature that allows the user to select premade signature sandwic
 
 MainMenu![MainMenu](images/MainMenu.gif)
 
-Feature![Feature](images/Feature.gif))
+Feature![Feature](images/Feature.gif)
 
 ## A piece of code I am proud of
 
